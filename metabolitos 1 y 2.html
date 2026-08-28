@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Metabolitos | Colegio José Antonio Remón Cantera</title>
+
+    <style>
+
+        /* =====================================================
+           PALETA DE COLORES
+           ===================================================== */
+
+        :root {
+            --fondo: #F8F9FA;
+            --azul: #1A5F7A;
+            --verde: #2ECC71;
+            --morado: #8E44AD;
+            --naranja: #E67E22;
+
+            --blanco: #FFFFFF;
+            --gris: #5F6B73;
+            --oscuro: #17313D;
+            --sombra: 0 10px 30px rgba(26, 95, 122, 0.12);
+        }
+
+
+        /* =====================================================
+           CONFIGURACIÓN GENERAL
+           ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fondo);
+            color: var(--oscuro);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        /* =====================================================
+           BARRA DE NAVEGACIÓN
+           ===================================================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(248, 249, 250, 0.96);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(26, 95, 122, 0.12);
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: auto;
+            min-height: 82px;
+            padding: 0 35px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--azul);
+            line-height: 1.2;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--oscuro);
+            padding: 10px 4px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--azul);
+        }
+
+        .btn-login {
+            background: var(--azul);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background: var(--naranja);
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           PORTADA
+           ===================================================== */
+
+        .hero {
+            min-height: 850px;
+            padding-top: 82px;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(248,249,250,0.98) 0%,
+                    rgba(248,249,250,0.92) 34%,
+                    rgba(248,249,250,0.25) 65%,
+                    rgba(248,249,250,0.05) 100%
+                ),
+                url("laboratorio.jpg");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: auto;
+            min-height: 768px;
+
+            display: flex;
+            align-items: center;
+            padding: 50px 80px;
+        }
+
+        .hero-text {
+            width: 45%;
+            z-index: 2;
+        }
+
+        .hero-small {
+            color: var(--azul);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 5vw, 76px);
+            line-height: 1.02;
+            color: var(--azul);
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--verde);
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--gris);
+            max-width: 560px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 27px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--azul);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--naranja);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--azul);
+            color: var(--azul);
+            background: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--azul);
+            color: white;
+        }
+
+
+        /* =====================================================
+           TARJETAS INFORMATIVAS
+           ===================================================== */
+
+        .features {
+            max-width: 1100px;
+            margin: -55px auto 0;
+            position: relative;
+            z-index: 5;
+
+            background: white;
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            overflow: hidden;
+        }
+
+        .feature {
+            padding: 25px 20px;
+            text-align: center;
+            border-right: 1px solid #e5e8ea;
+        }
+
+        .feature:last-child {
+            border-right: none;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+
+            border-radius: 50%;
+            background: #EAF3F7;
+            color: var(--azul);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+        }
+
+        .feature h3 {
+            font-size: 15px;
+            color: var(--azul);
+        }
+
+
+        /* =====================================================
+           SECCIONES
+           ===================================================== */
+
+        section {
+            padding: 100px 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            color: var(--naranja);
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            color: var(--azul);
+            font-size: 42px;
+            margin-top: 10px;
+        }
+
+        .section-title p {
+            max-width: 750px;
+            margin: 15px auto;
+            color: var(--gris);
+        }
+
+
+        /* =====================================================
+           METABOLITOS PRIMARIOS
+           ===================================================== */
+
+        #primarios {
+            background: #FFFFFF;
+        }
+
+        .primary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .primary-card {
+            background: var(--fondo);
+            border-radius: 18px;
+            padding: 30px;
+            border-top: 5px solid var(--verde);
+            box-shadow: var(--sombra);
+            transition: 0.3s;
+        }
+
+        .primary-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .primary-card .number {
+            width: 45px;
+            height: 45px;
+            background: var(--verde);
+            color: white;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .primary-card h3 {
+            color: var(--azul);
+            margin-bottom: 12px;
+        }
+
+        .primary-card p {
+            color: var(--gris);
+        }
+
+
+        /* =====================================================
+           METABOLITOS SECUNDARIOS
+           ===================================================== */
+
+        #secundarios {
+            background: #F4ECF7;
+        }
+
+        .secondary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .secondary-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border-left: 6px solid var(--morado);
+            box-shadow: var(--sombra);
+            transition: 0.3s;
+        }
+
+        .secondary-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .secondary-card h3 {
+            color: var(--morado);
+            margin-bottom: 12px;
+        }
+
+        .secondary-card p {
+            color: var(--gris);
+        }
+
+
+        /* =====================================================
+           COMPARACIÓN
+           ===================================================== */
+
+        .comparison {
+            background: var(--azul);
+            color: white;
+        }
+
+        .comparison .section-title h2 {
+            color: white;
+        }
+
+        .comparison .section-title p {
+            color: #E5F1F5;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 15px;
+            background: white;
+            color: var(--oscuro);
+        }
+
+        .comparison-table th {
+            background: var(--azul);
+            color: white;
+            padding: 18px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 18px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:hover {
+            background: #F8F9FA;
+        }
+
+        .green-text {
+            color: var(--verde);
+            font-weight: bold;
+        }
+
+        .purple-text {
+            color: var(--morado);
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           PROCESOS
+           ===================================================== */
+
+        #procesos {
+            background: white;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .process-card {
+            padding: 28px 20px;
+            text-align: center;
+            background: var(--fondo);
+            border-radius: 16px;
+            border-bottom: 4px solid var(--naranja);
+        }
+
+        .process-card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .process-card h3 {
+            color: var(--azul);
+            margin-bottom: 10px;
+        }
+
+        .process-card p {
+            color: var(--gris);
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           ACTIVIDADES DIDÁCTICAS
+           ===================================================== */
+
+        #actividades {
+            background: #FFF8F1;
+        }
+
+        .activities {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .activity {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+        }
+
+        .activity h3 {
+            color: var(--naranja);
+            margin-bottom: 12px;
+        }
+
+        .activity p {
+            color: var(--gris);
+            margin-bottom: 20px;
+        }
+
+        .activity button {
+            border: none;
+            background: var(--naranja);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .activity button:hover {
+            background: var(--azul);
+        }
+
+
+        /* =====================================================
+           PÁGINAS INDIVIDUALES / NAVEGACIÓN
+           ===================================================== */
+
+        .page-section {
+            scroll-margin-top: 100px;
+        }
+
+        .info-box {
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+            margin-bottom: 25px;
+        }
+
+        .info-box h3 {
+            color: var(--azul);
+            margin-bottom: 15px;
+        }
+
+        .info-box ul {
+            padding-left: 25px;
+            color: var(--gris);
+        }
+
+        .info-box li {
+            margin-bottom: 8px;
+        }
+
+
+        /* =====================================================
+           FOOTER
+           ===================================================== */
+
+        footer {
+            background: var(--azul);
+            color: white;
+            padding: 60px 30px 25px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        footer h3 {
+            margin-bottom: 18px;
+        }
+
+        footer p,
+        footer a {
+            color: #DCEBF0;
+        }
+
+        footer a:hover {
+            color: var(--naranja);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            color: #DCEBF0;
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            nav {
+                gap: 12px;
+            }
+
+            .hero-content {
+                padding: 50px;
+            }
+
+            .hero-text {
+                width: 60%;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .primary-grid,
+            .secondary-grid,
+            .activities {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 12px 20px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero {
+                min-height: 750px;
+                background:
+                    linear-gradient(
+                        rgba(248,249,250,0.88),
+                        rgba(248,249,250,0.88)
+                    ),
+                    url("laboratorio.jpg");
+
+                background-size: cover;
+                background-position: center;
+            }
+
+            .hero-content {
+                padding: 40px 25px;
+            }
+
+            .hero-text {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 46px;
+            }
+
+            .features {
+                margin: 20px;
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                border-right: none;
+                border-bottom: 1px solid #e5e8ea;
+            }
+
+            .primary-grid,
+            .secondary-grid,
+            .activities,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .comparison-table {
+                font-size: 13px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVEGACIÓN
+     ========================================================= -->
+
+<header>
+
+    <div class="navbar">
+
+        <a href="#inicio" class="logo">
+
+            <!-- CAMBIA "logo-colegio.png" POR EL LOGO REAL -->
+            <img src="logo-colegio.png" alt="Logo del Colegio">
+
+            <div class="logo-text">
+                COLEGIO<br>
+                JOSÉ ANTONIO<br>
+                REMÓN CANTERA
+            </div>
+
+        </a>
+
+
+        <nav>
+
+            <a href="#inicio">Inicio</a>
+
+            <a href="#nosotros">Nosotros</a>
+
+            <a href="#primarios">Metabolitos Primarios</a>
+
+            <a href="#secundarios">Metabolitos Secundarios</a>
+
+            <a href="#comparacion">Comparación</a>
+
+            <a href="#actividades">Actividades</a>
+
+        </nav>
+
+
+        <a href="#actividades" class="btn-login">
+            Explorar
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     PORTADA
+     ========================================================= -->
+
+<section id="inicio" class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <div class="hero-small">
+                CIENCIA • BIOLOGÍA • EDUCACIÓN
+            </div>
+
+            <h1>
+                Descubre el mundo de los
+                <span>metabolitos</span>
+            </h1>
+
+            <p class="hero-description">
+                Aprende de manera didáctica y sencilla qué son los
+                metabolitos primarios y secundarios, sus funciones,
+                características e importancia para los seres vivos.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="#primarios" class="btn btn-primary">
+                    Metabolitos Primarios
+                </a>
+
+                <a href="#secundarios" class="btn btn-secondary">
+                    Metabolitos Secundarios
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     TARJETAS
+     ========================================================= -->
+
+<div class="features">
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            🔬
+        </div>
+
+        <h3>
+            Ciencia
+        </h3>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            🧪
+        </div>
+
+        <h3>
+            Investigación
+        </h3>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            🌱
+        </div>
+
+        <h3>
+            Biología
+        </h3>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">
+            🎓
+        </div>
+
+        <h3>
+            Educación
+        </h3>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     NOSOTROS
+     ========================================================= -->
+
+<section id="nosotros" class="page-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>APRENDIZAJE</span>
+
+            <h2>
+                Aprende haciendo
+            </h2>
+
+            <p>
+                Este sitio educativo está diseñado para presentar
+                información científica de manera clara, visual,
+                interactiva y fácil de comprender.
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>
+                ¿Qué son los metabolitos?
+            </h3>
+
+            <p>
+                Los metabolitos son sustancias que se producen o
+                participan en las reacciones químicas que ocurren
+                dentro de los organismos vivos.
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>
+                ¿Por qué son importantes?
+            </h3>
+
+            <ul>
+
+                <li>
+                    Participan en procesos fundamentales de los seres vivos.
+                </li>
+
+                <li>
+                    Permiten obtener y utilizar energía.
+                </li>
+
+                <li>
+                    Participan en el crecimiento y desarrollo.
+                </li>
+
+                <li>
+                    Algunos ayudan a las plantas a defenderse.
+                </li>
+
+                <li>
+                    Son importantes para la industria, medicina y alimentación.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     METABOLITOS PRIMARIOS
+     ========================================================= -->
+
+<section id="primarios" class="page-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span style="color: var(--verde);">
+                METABOLITOS PRIMARIOS
+            </span>
+
+            <h2>
+                Sustancias esenciales para la vida
+            </h2>
+
+            <p>
+                Son compuestos directamente relacionados con el
+                crecimiento, desarrollo y funcionamiento normal
+                de los organismos.
+            </p>
+
+        </div>
+
+
+        <div class="primary-grid">
+
+
+            <div class="primary-card">
+
+                <div class="number">
+                    01
+                </div>
+
+                <h3>
+                    Carbohidratos
+                </h3>
+
+                <p>
+                    Son una fuente importante de energía y participan
+                    en diferentes procesos celulares.
+                </p>
+
+            </div>
+
+
+            <div class="primary-card">
+
+                <div class="number">
+                    02
+                </div>
+
+                <h3>
+                    Proteínas
+                </h3>
+
+                <p>
+                    Están formadas por aminoácidos y cumplen funciones
+                    estructurales, enzimáticas y funcionales.
+                </p>
+
+            </div>
+
+
+            <div class="primary-card">
+
+                <div class="number">
+                    03
+                </div>
+
+                <h3>
+                    Lípidos
+                </h3>
+
+                <p>
+                    Participan en el almacenamiento de energía y en
+                    la estructura de las membranas celulares.
+                </p>
+
+            </div>
+
+
+            <div class="primary-card">
+
+                <div class="number">
+                    04
+                </div>
+
+                <h3>
+                    Aminoácidos
+                </h3>
+
+                <p>
+                    Son moléculas fundamentales para la formación
+                    de proteínas.
+                </p>
+
+            </div>
+
+
+            <div class="primary-card">
+
+                <div class="number">
+                    05
+                </div>
+
+                <h3>
+                    Ácidos nucleicos
+                </h3>
+
+                <p>
+                    El ADN y ARN permiten almacenar y transmitir
+                    información genética.
+                </p>
+
+            </div>
+
+
+            <div class="primary-card">
+
+                <div class="number">
+                    06
+                </div>
+
+                <h3>
+                    Vitaminas
+                </h3>
+
+                <p>
+                    Participan en diferentes procesos metabólicos
+                    necesarios para el organismo.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     METABOLITOS SECUNDARIOS
+     ========================================================= -->
+
+<section id="secundarios" class="page-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span style="color: var(--morado);">
+                METABOLITOS SECUNDARIOS
+            </span>
+
+            <h2>
+                Compuestos especializados
+            </h2>
+
+            <p>
+                Son sustancias que cumplen funciones especializadas
+                y tienen gran importancia ecológica y biológica.
+            </p>
+
+        </div>
+
+
+        <div class="secondary-grid">
+
+
+            <div class="secondary-card">
+
+                <h3>
+                    Alcaloides
+                </h3>
+
+                <p>
+                    Compuestos nitrogenados presentes en numerosas
+                    plantas y relacionados con mecanismos de defensa.
+                </p>
+
+            </div>
+
+
+            <div class="secondary-card">
+
+                <h3>
+                    Flavonoides
+                </h3>
+
+                <p>
+                    Sustancias vegetales relacionadas con la
+                    pigmentación y protección frente a factores ambientales.
+                </p>
+
+            </div>
+
+
+            <div class="secondary-card">
+
+                <h3>
+                    Terpenos
+                </h3>
+
+                <p>
+                    Participan en aromas, pigmentos y mecanismos
+                    de interacción entre los organismos.
+                </p>
+
+            </div>
+
+
+            <div class="secondary-card">
+
+                <h3>
+                    Taninos
+                </h3>
+
+                <p>
+                    Compuestos vegetales que pueden participar
+                    en mecanismos de defensa.
+                </p>
+
+            </div>
+
+
+            <div class="secondary-card">
+
+                <h3>
+                    Pigmentos
+                </h3>
+
+                <p>
+                    Sustancias responsables de diferentes colores
+                    presentes en organismos y estructuras vegetales.
+                </p>
+
+            </div>
+
+
+            <div class="secondary-card">
+
+                <h3>
+                    Aceites esenciales
+                </h3>
+
+                <p>
+                    Mezclas de compuestos aromáticos producidos
+                    por determinadas plantas.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     COMPARACIÓN
+     ========================================================= -->
+
+<section id="comparacion" class="comparison page-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>
+                COMPARACIÓN
+            </span>
+
+            <h2>
+                Primarios vs. Secundarios
+            </h2>
+
+            <p>
+                Observa las principales diferencias entre ambos
+                tipos de metabolitos.
+            </p>
+
+        </div>
+
+
+        <table class="comparison-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Característica
+                    </th>
+
+                    <th>
+                        Metabolitos Primarios
+                    </th>
+
+                    <th>
+                        Metabolitos Secundarios
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        Función principal
+                    </td>
+
+                    <td class="green-text">
+                        Funciones esenciales
+                    </td>
+
+                    <td class="purple-text">
+                        Funciones especializadas
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        Crecimiento
+                    </td>
+
+                    <td class="green-text">
+                        Directamente relacionados
+                    </td>
+
+                    <td class="purple-text">
+                        Generalmente indirectos
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        Ejemplos
+                    </td>
+
+                    <td class="green-text">
+                        Proteínas, carbohidratos y lípidos
+                    </td>
+
+                    <td class="purple-text">
+                        Alcaloides, flavonoides y terpenos
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        Importancia
+                    </td>
+
+                    <td class="green-text">
+                        Esenciales para el metabolismo
+                    </td>
+
+                    <td class="purple-text">
+                        Defensa e interacción
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     PROCESOS
+     ========================================================= -->
+
+<section id="procesos" class="page-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>
+                PROCESOS BIOLÓGICOS
+            </span>
+
+            <h2>
+                ¿Dónde participan?
+            </h2>
+
+        </div>
+
+
+        <div class="process-grid">
+
+
+            <div class="process-card">
+
+                <div class="icon">
+                    🌱
+                </div>
+
+                <h3>
+                    Fotosíntesis
+                </h3>
+
+                <p>
+                    Las plantas producen materia orgánica
+                    utilizando energía luminosa.
+                </p>
+
+            </div>
+
+
+            <div class="process-card">
+
+                <div class="icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    Respiración celular
+                </h3>
+
+                <p>
+                    Permite obtener energía a partir de
+                    moléculas orgánicas.
+                </p>
+
+            </div>
+
+
+            <div class="process-card">
+
+                <div class="icon">
+                    🧬
+                </div>
+
+                <h3>
+                    Síntesis de proteínas
+                </h3>
+
+                <p>
+                    Los aminoácidos se utilizan para formar
+                    proteínas.
+                </p>
+
+            </div>
+
+
+            <div class="process-card">
+
+                <div class="icon">
+                    🛡️
+                </div>
+
+                <h3>
+                    Defensa vegetal
+                </h3>
+
+                <p>
+                    Algunos metabolitos secundarios ayudan
+                    a proteger a las plantas.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ACTIVIDADES DIDÁCTICAS
+     ========================================================= -->
+
+<section id="actividades" class="page-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span style="color: var(--naranja);">
+                APRENDE JUGANDO
+            </span>
+
+            <h2>
+                Actividades didácticas
+            </h2>
+
+            <p>
+                Comprueba tus conocimientos de una manera
+                sencilla e interactiva.
+            </p>
+
+        </div>
+
+
+        <div class="activities">
+
+
+            <div class="activity">
+
+                <h3>
+                    🧠 Quiz
+                </h3>
+
+                <p>
+                    Responde preguntas para comprobar cuánto
+                    aprendiste sobre los metabolitos.
+                </p>
+
+                <button onclick="alert('Actividad de Quiz próximamente')">
+                    Comenzar
+                </button>
+
+            </div>
+
+
+            <div class="activity">
+
+                <h3>
+                    🔬 Identifica
+                </h3>
+
+                <p>
+                    Aprende a diferenciar metabolitos primarios
+                    de metabolitos secundarios.
+                </p>
+
+                <button onclick="alert('Actividad de identificación próximamente')">
+                    Comenzar
+                </button>
+
+            </div>
+
+
+            <div class="activity">
+
+                <h3>
+                    🧪 Experimenta
+                </h3>
+
+                <p>
+                    Explora ejemplos relacionados con procesos
+                    metabólicos y sustancias naturales.
+                </p>
+
+                <button onclick="alert('Actividad experimental próximamente')">
+                    Explorar
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <h3>
+                Metabolitos
+            </h3>
+
+            <p>
+                Sitio educativo desarrollado para facilitar
+                el aprendizaje de los metabolitos primarios
+                y secundarios.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Secciones
+            </h3>
+
+            <p>
+                <a href="#primarios">
+                    Metabolitos Primarios
+                </a>
+            </p>
+
+            <p>
+                <a href="#secundarios">
+                    Metabolitos Secundarios
+                </a>
+            </p>
+
+            <p>
+                <a href="#comparacion">
+                    Comparación
+                </a>
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Colegio
+            </h3>
+
+            <p>
+                Colegio José Antonio Remón Cantera
+            </p>
+
+            <p>
+                Ciencia • Educación • Futuro
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 Colegio José Antonio Remón Cantera.
+        Proyecto Colaborativo
+
+    </div>
+
+</footer>
+
+
+
+</body>
+</html>
